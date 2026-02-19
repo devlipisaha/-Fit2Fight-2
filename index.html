@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit2Fight - NFPA 1582 Mobile Medical Exams for First Responders</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1B2A4A;
+            --charcoal: #2D3748;
+            --orange: #E8600A;
+            --amber: #F5A623;
+            --bg-light: #F7F8FA;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1F2937;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .logo-text .highlight {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: #D1D5DB;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: color 0.2s;
+            padding-bottom: 2px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+        }
+
+        .nav-links a.active {
+            border-bottom: 2px solid var(--orange);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #D1D5DB;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--orange);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #d05509;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--navy);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        /* Page System */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(27, 42, 74, 0.95), rgba(27, 42, 74, 0.8), rgba(27, 42, 74, 0.4));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 5rem 0;
+            max-width: 48rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-gradient-text {
+            background: linear-gradient(to right, var(--orange), var(--amber));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #E5E7EB;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(1, 1fr);
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (min-width: 768px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Cards */
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            border: 1px solid #F3F4F6;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            background-color: rgba(27, 42, 74, 0.05);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: #6B7280;
+            line-height: 1.8;
+        }
+
+        /* How It Works Steps */
+        .steps-container {
+            position: relative;
+        }
+
+        .steps-line {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .steps-line {
+                display: block;
+                position: absolute;
+                top: 3rem;
+                left: 16%;
+                right: 16%;
+                height: 2px;
+                border-top: 2px dashed #E5E7EB;
+                z-index: 0;
+            }
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 6rem;
+            height: 6rem;
+            background-color: white;
+            border: 4px solid var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            position: relative;
+        }
+
+        .step-number span {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .step-icon {
+            margin: 0 auto 1rem;
+            color: var(--navy);
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .step p {
+            color: #6B7280;
+            padding: 0 1rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--navy);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-number {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: clamp(0.75rem, 2vw, 0.875rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: white;
+        }
+
+        /* Split Section */
+        .split-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .split-section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 4rem;
+            }
+        }
+
+        .image-container {
+            position: relative;
+            height: 300px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 640px) {
+            .image-container {
+                height: 400px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .image-container {
+                height: 500px;
+            }
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(27, 42, 74, 0.9), rgba(27, 42, 74, 0.4), transparent);
+        }
+
+        .image-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+        }
+
+        .image-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-badge-icon {
+            width: 3rem;
+            height: 3rem;
+            background-color: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-badge h3 {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .image-badge p {
+            color: #E5E7EB;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .checklist li i {
+            color: var(--orange);
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .checklist li span {
+            font-size: 1.125rem;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        /* Trust Cards */
+        .trust-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid #F3F4F6;
+            text-align: center;
+        }
+
+        .trust-icon {
+            color: var(--navy);
+            margin: 0 auto 1rem;
+            display: block;
+        }
+
+        .trust-card h3 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-card p {
+            font-size: 0.875rem;
+            color: #6B7280;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(to right, var(--charcoal), var(--navy));
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: white;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            color: #D1D5DB;
+            margin-bottom: 2.5rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Page Hero */
+        .about-hero {
+            position: relative;
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+
+        /* Team Cards */
+        .team-card {
+            text-align: center;
+            border-top: 4px solid var(--navy);
+        }
+
+        .team-avatar {
+            width: 6rem;
+            height: 6rem;
+            background-color: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 4px solid rgba(27, 42, 74, 0.1);
+        }
+
+        .team-avatar span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .team-role {
+            color: var(--orange);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        /* Capabilities Grid */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .capabilities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .capability-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .capability-item i {
+            color: var(--orange);
+        }
+
+        .capability-item span {
+            font-size: 0.875rem;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        /* Region Badges */
+        .region-badge {
+            background-color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .region-badge:hover {
+            border-color: var(--orange);
+        }
+
+        .region-badge span {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 0.875rem;
+        }
+
+        /* Cert Badges */
+        .cert-badge {
+            background-color: #F9FAFB;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #E5E7EB;
+            font-weight: 700;
+            color: var(--navy);
+            transition: all 0.3s;
+        }
+
+        .cert-badge:hover {
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Statistics Page */
+        .stat-hero {
+            background-color: var(--navy);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .stat-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+
+        .stat-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(27, 42, 74, 0.8);
+        }
+
+        .stat-hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-hero-number {
+            font-size: clamp(3.75rem, 15vw, 6rem);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .stat-hero-title {
+            font-size: clamp(1.25rem, 4vw, 2rem);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Year Bars */
+        .year-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .year-label {
+            width: 4rem;
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 1.125rem;
+        }
+
+        .bar-container {
+            flex: 1;
+            background-color: #F3F4F6;
+            border-radius: 9999px;
+            height: 2.5rem;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background-color: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 1rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Cause Cards */
+        .cause-card {
+            padding: 2rem;
+            border-left: 8px solid;
+        }
+
+        .cause-card.cardiac {
+            border-left-color: #EF4444;
+        }
+
+        .cause-card.cancer {
+            border-left-color: #8B5CF6;
+        }
+
+        .cause-card.trauma {
+            border-left-color: var(--orange);
+        }
+
+        .cause-card.other {
+            border-left-color: #6B7280;
+        }
+
+        .cause-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .cause-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .cause-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .cause-percentage {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* Contact Page */
+        .contact-card {
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s;
+            border-left: 4px solid var(--orange);
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            color: var(--orange);
+            margin-top: 0.25rem;
+        }
+
+        .contact-card h3 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-card p {
+            color: #6B7280;
+        }
+
+        .contact-detail {
+            font-size: 0.875rem;
+            color: #6B7280;
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.375rem;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border: 1px solid #D1D5DB;
+            background-color: #F9FAFB;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            background-color: white;
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px rgba(27, 42, 74, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: white;
+            padding: 4rem 0 2rem;
+            border-top: 4px solid var(--orange);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-title {
+            font-size: 1.125rem;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+            color: var(--orange);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #D1D5DB;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact i {
+            color: var(--orange);
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-copyright {
+            color: #6B7280;
+            font-size: 0.875rem;
+        }
+
+        /* Utility Classes */
+        .py-20 {
+            padding: 5rem 0;
+        }
+
+        .py-16 {
+            padding: 4rem 0;
+        }
+
+        .py-12 {
+            padding: 3rem 0;
+        }
+
+        .mb-4 {
+            margin-bottom: 4rem;
+        }
+
+        .mb-16 {
+            margin-bottom: 4rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .bg-white {
+            background-color: white;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 767px) {
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home'); return false;">
+                <img src="https://cdn.magicpatterns.com/uploads/7FrAAw7RzKthb1Tfo8R3nz/Fit_to_Fight_Logo.png" alt="Fit2Fight Logo">
+                <span class="logo-text">Fit<span class="highlight">2</span>Fight</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#" class="active" onclick="showPage('home'); return false;">Home</a></li>
+                <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+                <li><a href="#" onclick="showPage('statistics'); return false;">Statistics</a></li>
+                <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+            </ul>
+
+            <a href="#" class="btn btn-primary nav-cta" onclick="showPage('contact'); return false;">Schedule Exam</a>
+            
+            <button class="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="https://img1.wsimg.com/isteam/getty/1321326932/:/rs=w:1350,m" alt="Firefighters battling a blaze at night">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Protecting Those <br><span class="hero-gradient-text">Who Protect Us</span></h1>
+                    <p>Comprehensive mobile wellness exams and annual physicals designed specifically for first responders. We bring the clinic to your station.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact'); return false;">
+                            Schedule Department Exam
+                            <i data-lucide="arrow-right" style="width: 1.25rem; height: 1.25rem; margin-left: 0.5rem;"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline btn-lg" onclick="showPage('about'); return false;">Learn About Our Process</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-20 bg-white">
+            <div class="container">
+                <div class="text-center mb-16">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-transform: uppercase;">How It Works</h2>
+                    <div style="width: 6rem; height: 4px; background-color: var(--orange); margin: 0 auto; border-radius: 2px;"></div>
+                </div>
+
+                <div class="grid grid-3 steps-container">
+                    <div class="steps-line"></div>
+                    
+                    <div class="step">
+                        <div class="step-number">
+                            <span>1</span>
+                        </div>
+                        <div class="step-icon">
+                            <i data-lucide="phone" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                        <h3>Schedule</h3>
+                        <p>Contact us to arrange your department's exam dates. We work around your shift schedule.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">
+                            <span>2</span>
+                        </div>
+                        <div class="step-icon">
+                            <i data-lucide="truck" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                        <h3>We Come to You</h3>
+                        <p>Our mobile medical unit arrives at your station fully equipped for comprehensive physicals.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">
+                            <span>3</span>
+                        </div>
+                        <div class="step-icon">
+                            <i data-lucide="clipboard-check" style="width: 2rem; height: 2rem;"></i>
+                        </div>
+                        <h3>Get Results</h3>
+                        <p>Receive detailed, confidential health reports for every member within 48 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Section -->
+        <section class="py-20 bg-light">
+            <div class="container">
+                <div class="text-center mb-16">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-transform: uppercase;">Why Choose Fit2Fight?</h2>
+                    <p style="font-size: 1.125rem; color: #6B7280; max-width: 42rem; margin: 0 auto;">We understand the unique physiological demands placed on firefighters and emergency personnel.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="feature-icon">
+                            <i data-lucide="truck" style="width: 2rem; height: 2rem; color: var(--navy);"></i>
+                        </div>
+                        <h3>Mobile Medical Lab</h3>
+                        <p>We bring our fully equipped mobile clinic directly to your fire station, minimizing downtime and shift coverage issues.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-icon">
+                            <i data-lucide="shield-check" style="width: 2rem; height: 2rem; color: var(--navy);"></i>
+                        </div>
+                        <h3>NFPA 1582 Compliant</h3>
+                        <p>Every exam is conducted strictly according to NFPA 1582 standards to ensure your team is fit for duty and safe.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="feature-icon">
+                            <i data-lucide="activity" style="width: 2rem; height: 2rem; color: var(--navy);"></i>
+                        </div>
+                        <h3>Early Detection</h3>
+                        <p>Our comprehensive screenings focus on cardiovascular health and cancer markers—the biggest risks to first responders.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div>
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Departments Served</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">25,000+</div>
+                        <div class="stat-label">Exams Completed</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">48</div>
+                        <div class="stat-label">States Covered</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">NFPA Compliant</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Split Section -->
+        <section class="py-20 bg-white">
+            <div class="container">
+                <div class="split-section">
+                    <div>
+                        <div class="image-container">
+                            <img src="https://health.ucdavis.edu/media-resources/synthesis/images/winter-2026/fighting-cancer.jpg" alt="Medical professional conducting examination">
+                            <div class="image-overlay"></div>
+                            <div class="image-content">
+                                <div class="image-badge">
+                                    <div class="image-badge-icon">
+                                        <i data-lucide="heart-pulse" style="width: 1.5rem; height: 1.5rem; color: white;"></i>
+                                    </div>
+                                    <div>
+                                        <h3>Comprehensive Care</h3>
+                                        <p>Tailored specifically for the Fire Service</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem; text-transform: uppercase;">Comprehensive Health Services</h2>
+                        <p style="font-size: 1.125rem; color: #6B7280; margin-bottom: 2rem; line-height: 1.8;">Our team of occupational health professionals specializes in first responder physiology. We don't just check boxes; we look for the specific health indicators that matter most to firefighters.</p>
+
+                        <ul class="checklist">
+                            <li>
+                                <i data-lucide="check-circle-2" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span>Complete Physical Examination</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle-2" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span>Cardiovascular Stress Testing</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle-2" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span>Pulmonary Function Testing</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle-2" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span>Vision & Hearing Screening</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle-2" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span>Heavy Metal & Cancer Screening</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle-2" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span>Infectious Disease Screening</span>
+                            </li>
+                        </ul>
+
+                        <a href="#" class="btn btn-secondary" onclick="showPage('about'); return false;">Learn More About Our Team</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Indicators -->
+        <section class="py-20 bg-light">
+            <div class="container">
+                <div class="text-center mb-16">
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem; text-transform: uppercase;">Trusted By Departments Nationwide</h2>
+                </div>
+
+                <div class="grid grid-4">
+                    <div class="trust-card">
+                        <i data-lucide="shield" class="trust-icon" style="width: 2.5rem; height: 2.5rem;"></i>
+                        <h3>Board-Certified</h3>
+                        <p>Licensed occupational health specialists</p>
+                    </div>
+                    <div class="trust-card">
+                        <i data-lucide="award" class="trust-icon" style="width: 2.5rem; height: 2.5rem;"></i>
+                        <h3>NFPA 1582 Expertise</h3>
+                        <p>Gold standard compliance</p>
+                    </div>
+                    <div class="trust-card">
+                        <i data-lucide="lock" class="trust-icon" style="width: 2.5rem; height: 2.5rem;"></i>
+                        <h3>HIPAA Secure</h3>
+                        <p>Encrypted health records</p>
+                    </div>
+                    <div class="trust-card">
+                        <i data-lucide="clock" class="trust-icon" style="width: 2.5rem; height: 2.5rem;"></i>
+                        <h3>Zero Downtime</h3>
+                        <p>We work around your shifts</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <i data-lucide="heart-pulse" style="width: 4rem; height: 4rem; color: var(--orange); margin: 0 auto 1.5rem; display: block;"></i>
+                <h2>Ready to Prioritize Your Team's Health?</h2>
+                <p>Schedule your department's annual physicals today. We handle the logistics so you can focus on the mission.</p>
+                <a href="#" class="btn btn-primary btn-lg" onclick="showPage('contact'); return false;">Get a Quote</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page">
+        <!-- About Hero -->
+        <div class="about-hero">
+            <div class="hero-bg">
+                <img src="https://images.stockcake.com/public/9/b/6/9b648a37-7e3d-4e38-b62e-dbd78777f1a3_large/fire-station-ready-stockcake.jpg" alt="Fire station with trucks ready">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container text-center" style="position: relative; z-index: 10;">
+                <h1 style="font-size: clamp(2.5rem, 8vw, 3.75rem); color: white; margin-bottom: 1rem; text-transform: uppercase; text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);">About Fit2Fight</h1>
+                <div style="width: 6rem; height: 4px; background-color: var(--orange); margin: 0 auto 1.5rem; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"></div>
+                <p style="font-size: 1.25rem; color: #E5E7EB; max-width: 42rem; margin: 0 auto; font-weight: 500; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);">A medical team built for the fire service.</p>
+            </div>
+        </div>
+
+        <!-- Mission Section -->
+        <section class="py-16">
+            <div class="container">
+                <div class="card" style="box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); border: 1px solid #F3F4F6; overflow: hidden;">
+                    <div class="grid grid-2" style="gap: 0;">
+                        <div style="padding: 3rem;">
+                            <h2 style="font-size: 2rem; margin-bottom: 1.5rem; text-transform: uppercase;">Our Mission</h2>
+                            <p style="color: #6B7280; font-size: 1.125rem; line-height: 1.8; margin-bottom: 1.5rem;">Fit2Fight was founded with a single purpose: to reduce line-of-duty deaths caused by preventable health issues. We believe that every firefighter deserves access to top-tier occupational health services, regardless of their department's size or location.</p>
+                            <p style="color: #6B7280; font-size: 1.125rem; line-height: 1.8;">By bringing the clinic to the firehouse, we remove the barriers to care and ensure that our first responders are physically ready for the demands of the job.</p>
+                        </div>
+                        <div style="position: relative; min-height: 400px;">
+                            <img src="https://img1.wsimg.com/isteam/ip/ecfdb155-9054-4d75-8dc1-90b399ef9f9a/IMG_0767%202.JPG/:/rs=w:984,h:846" alt="Firefighter gear ready for action" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+                            <div style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(27, 42, 74, 0.2), transparent);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What to Expect Section -->
+        <section class="py-20 bg-white">
+            <div class="container">
+                <div class="text-center mb-16">
+                    <span style="color: var(--orange); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.875rem; display: block; margin-bottom: 0.5rem;">Your Annual Physical</span>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-transform: uppercase;">What to Expect</h2>
+                    <p style="font-size: 1.125rem; color: #6B7280; max-width: 42rem; margin: 0 auto;">A comprehensive head-to-toe evaluation designed to identify risks early and keep you fit for duty.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card" style="display: flex; gap: 1rem; border: 1px solid #F3F4F6; padding: 1.5rem;">
+                        <div style="width: 3rem; height: 3rem; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); flex-shrink: 0; color: var(--orange);">
+                            <i data-lucide="activity" style="width: 1.5rem; height: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Vitals & History</h3>
+                            <p style="color: #6B7280; font-size: 0.875rem; line-height: 1.8;">Comprehensive review of medical history, blood pressure, pulse, height, weight, and body composition analysis.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="display: flex; gap: 1rem; border: 1px solid #F3F4F6; padding: 1.5rem;">
+                        <div style="width: 3rem; height: 3rem; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); flex-shrink: 0; color: var(--orange);">
+                            <i data-lucide="eye" style="width: 1.5rem; height: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Vision & Hearing</h3>
+                            <p style="color: #6B7280; font-size: 0.875rem; line-height: 1.8;">Visual acuity, color vision, depth perception, and audiometric testing to detect hearing loss from noise exposure.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="display: flex; gap: 1rem; border: 1px solid #F3F4F6; padding: 1.5rem;">
+                        <div style="width: 3rem; height: 3rem; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); flex-shrink: 0; color: var(--orange);">
+                            <i data-lucide="wind" style="width: 1.5rem; height: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Pulmonary Function</h3>
+                            <p style="color: #6B7280; font-size: 0.875rem; line-height: 1.8;">Spirometry testing to assess lung capacity and detect early signs of respiratory damage from smoke inhalation.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="display: flex; gap: 1rem; border: 1px solid #F3F4F6; padding: 1.5rem;">
+                        <div style="width: 3rem; height: 3rem; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); flex-shrink: 0; color: var(--orange);">
+                            <i data-lucide="heart" style="width: 1.5rem; height: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Cardiac Evaluation</h3>
+                            <p style="color: #6B7280; font-size: 0.875rem; line-height: 1.8;">Resting 12-lead ECG and cardiovascular risk assessment. Stress testing available for high-risk individuals.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="display: flex; gap: 1rem; border: 1px solid #F3F4F6; padding: 1.5rem;">
+                        <div style="width: 3rem; height: 3rem; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); flex-shrink: 0; color: var(--orange);">
+                            <i data-lucide="test-tube" style="width: 1.5rem; height: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Comprehensive Labs</h3>
+                            <p style="color: #6B7280; font-size: 0.875rem; line-height: 1.8;">Complete blood count, metabolic panel, lipid profile, urinalysis, and heavy metal screening.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="display: flex; gap: 1rem; border: 1px solid #F3F4F6; padding: 1.5rem;">
+                        <div style="width: 3rem; height: 3rem; background-color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); flex-shrink: 0; color: var(--orange);">
+                            <i data-lucide="thermometer" style="width: 1.5rem; height: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Cancer Screening</h3>
+                            <p style="color: #6B7280; font-size: 0.875rem; line-height: 1.8;">Targeted screening based on age and exposure history, including skin, prostate, colon, and bladder cancer checks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="py-20 bg-light">
+            <div class="container">
+                <div class="text-center mb-16">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem; text-transform: uppercase;">Our Medical Team</h2>
+                    <p style="font-size: 1.125rem; color: #6B7280; max-width: 42rem; margin: 0 auto;">Led by board-certified physicians specializing in occupational health for first responders.</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card team-card">
+                        <div class="team-avatar">
+                            <span>SM</span>
+                        </div>
+                        <h3>Dr. Sarah Mitchell, MD, MPH</h3>
+                        <p class="team-role">Medical Director</p>
+                        <p style="font-size: 0.875rem;">Board-certified in occupational and environmental medicine with over 15 years of experience serving fire departments. Dr. Mitchell developed Fit2Fight's screening protocols based on the latest NFPA 1582 guidelines.</p>
+                    </div>
+
+                    <div class="card team-card" style="border-top-color: var(--charcoal);">
+                        <div class="team-avatar" style="background-color: var(--charcoal);">
+                            <span>JK</span>
+                        </div>
+                        <h3>Dr. James Kowalski, DO</h3>
+                        <p class="team-role">Chief Medical Examiner</p>
+                        <p style="font-size: 0.875rem;">A former volunteer firefighter turned physician, Dr. Kowalski brings firsthand understanding of the physical demands of the job. He specializes in cardiac risk stratification and exercise stress testing.</p>
+                    </div>
+
+                    <div class="card team-card" style="border-top-color: var(--orange);">
+                        <div class="team-avatar" style="background-color: var(--orange);">
+                            <span>RT</span>
+                        </div>
+                        <h3>Rachel Torres, PA-C</h3>
+                        <p class="team-role">Lead Clinician</p>
+                        <p style="font-size: 0.875rem;">With a background in emergency medicine and critical care, Rachel leads our mobile unit clinical operations. She holds advanced certifications in spirometry, audiometry, and occupational health.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Lab Section -->
+        <section class="py-20 bg-white">
+            <div class="container">
+                <div class="split-section">
+                    <div>
+                        <h2 style="font-size: 2rem; margin-bottom: 1.5rem; text-transform: uppercase;">Our Mobile Medical Unit</h2>
+                        <p style="color: #6B7280; font-size: 1.125rem; line-height: 1.8; margin-bottom: 2rem;">Our custom-built mobile laboratory is a fully equipped clinical facility on wheels. Each unit carries diagnostic equipment meeting or exceeding NFPA 1582 requirements, staffed by certified medical professionals ready to conduct comprehensive evaluations on-site.</p>
+                        
+                        <div style="padding: 1.5rem; background-color: var(--bg-light); border-radius: 0.75rem; border: 1px solid #E5E7EB; box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);">
+                            <h3 style="font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.875rem; border-bottom: 1px solid #E5E7EB; padding-bottom: 0.5rem; color: var(--navy);">Unit Capabilities</h3>
+                            <div class="capabilities-grid">
+                                <div class="capability-item">
+                                    <i data-lucide="stethoscope" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <span>12-Lead ECG & Cardiac</span>
+                                </div>
+                                <div class="capability-item">
+                                    <i data-lucide="wind" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <span>Spirometry & Pulmonary</span>
+                                </div>
+                                <div class="capability-item">
+                                    <i data-lucide="ear" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <span>Audiometric Testing Booth</span>
+                                </div>
+                                <div class="capability-item">
+                                    <i data-lucide="eye" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <span>Vision Screening Suite</span>
+                                </div>
+                                <div class="capability-item">
+                                    <i data-lucide="test-tube" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <span>On-Site Lab Processing</span>
+                                </div>
+                                <div class="capability-item">
+                                    <i data-lucide="file-text" style="width: 1.25rem; height: 1.25rem;"></i>
+                                    <span>Digital Health Records</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="image-container" style="border: 4px solid white; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+                            <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=1000&q=80" alt="Medical professional inside mobile unit">
+                            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(27, 42, 74, 0.9), rgba(27, 42, 74, 0.2), transparent);"></div>
+                            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem;">
+                                <p style="color: white; font-weight: 700; font-size: 1.125rem; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);">Hospital-Grade Care at Your Station</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Areas -->
+        <section class="py-20 bg-light">
+            <div class="container text-center">
+                <i data-lucide="map" style="width: 3rem; height: 3rem; color: var(--orange); margin: 0 auto 1.5rem; display: block;"></i>
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem; text-transform: uppercase;">Where We Serve</h2>
+                <p style="color: #6B7280; max-width: 42rem; margin: 0 auto 2.5rem;">Headquartered in Denver, Colorado, Fit2Fight currently serves departments across 48 states. We partner with departments of all sizes — from rural volunteer companies to major metropolitan agencies.</p>
+
+                <div class="grid grid-4" style="max-width: 56rem; margin: 0 auto;">
+                    <div class="region-badge">
+                        <i data-lucide="map" style="width: 1rem; height: 1rem;"></i>
+                        <span>Mountain West</span>
+                    </div>
+                    <div class="region-badge">
+                        <i data-lucide="map" style="width: 1rem; height: 1rem;"></i>
+                        <span>Midwest</span>
+                    </div>
+                    <div class="region-badge">
+                        <i data-lucide="map" style="width: 1rem; height: 1rem;"></i>
+                        <span>Southeast</span>
+                    </div>
+                    <div class="region-badge">
+                        <i data-lucide="map" style="width: 1rem; height: 1rem;"></i>
+                        <span>Mid-Atlantic</span>
+                    </div>
+                    <div class="region-badge">
+                        <i data-lucide="map" style="width: 1rem; height: 1rem;"></i>
+                        <span>Northeast</span>
+                    </div>
+                    <div class="region-badge">
+                        <i data-lucide="map" style="width: 1rem; height: 1rem;"></i>
+                        <span>Pacific Northwest</span>
+                    </div>
+                    <div class="region-badge">
+                        <i data-lucide="map" style="width: 1rem; height: 1rem;"></i>
+                        <span>Southwest</span>
+                    </div>
+                    <div class="region-badge">
+                        <i data-lucide="map" style="width: 1rem; height: 1rem;"></i>
+                        <span>Great Plains</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="py-16 bg-white" style="border-top: 1px solid #F3F4F6;">
+            <div class="container text-center">
+                <i data-lucide="award" style="width: 4rem; height: 4rem; color: var(--navy); margin: 0 auto 1.5rem; display: block;"></i>
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; text-transform: uppercase;">Standards & Compliance</h2>
+                <div class="grid grid-4">
+                    <div class="cert-badge">NFPA 1582 Compliant</div>
+                    <div class="cert-badge">OSHA Respiratory Standards</div>
+                    <div class="cert-badge">HIPAA Secure Data</div>
+                    <div class="cert-badge">Board Certified Staff</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Statistics Page -->
+    <div id="statisticsPage" class="page">
+        <!-- Stats Hero -->
+        <div class="stat-hero">
+            <div class="stat-hero-bg">
+                <img src="https://fireandsafetyjournalamericas.com/wp-content/uploads/2024/01/american-fire-fighters-firefighters.jpg" alt="Firefighter silhouette">
+                <div class="stat-hero-overlay"></div>
+            </div>
+            <div class="container stat-hero-content">
+                <span style="display: inline-block; color: var(--orange); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: clamp(0.75rem, 2vw, 0.875rem); margin-bottom: 1rem;">U.S. Firefighter Line-of-Duty Deaths</span>
+                <h1 class="stat-hero-number">~100</h1>
+                <p class="stat-hero-title">Firefighters die in the line of duty each year</p>
+                <p style="font-size: clamp(1rem, 2vw, 1.125rem); color: #D1D5DB; max-width: 42rem; margin: 0 auto 2rem;">The majority of these deaths are caused by preventable medical conditions that annual physicals can detect.</p>
+                <p style="font-size: 0.875rem; color: #6B7280;">Source: U.S. Fire Administration / NFPA</p>
+            </div>
+        </div>
+
+        <!-- Annual Data -->
+        <section class="py-16 bg-white">
+            <div class="container" style="max-width: 56rem;">
+                <h2 class="text-center" style="font-size: 2rem; margin-bottom: 2.5rem; text-transform: uppercase;">Annual Line-of-Duty Deaths by Year</h2>
+
+                <div style="margin-bottom: 2rem;">
+                    <div class="year-bar">
+                        <div class="year-label">2024</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 62%;">87</div>
+                        </div>
+                    </div>
+                    <div class="year-bar">
+                        <div class="year-label">2023</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 70%;">98</div>
+                        </div>
+                    </div>
+                    <div class="year-bar">
+                        <div class="year-label">2022</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 68%;">96</div>
+                        </div>
+                    </div>
+                    <div class="year-bar">
+                        <div class="year-label">2021</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 100%;">141</div>
+                        </div>
+                    </div>
+                    <div class="year-bar">
+                        <div class="year-label">2020</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 99%;">140</div>
+                        </div>
+                    </div>
+                    <div class="year-bar">
+                        <div class="year-label">2019</div>
+                        <div class="bar-container">
+                            <div class="bar-fill" style="width: 44%;">62</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-size: 0.875rem; color: #6B7280; font-style: italic;">* 2020-2021 figures include COVID-19 related line-of-duty deaths. Source: USFA / NFPA Annual Reports</p>
+            </div>
+        </section>
+
+        <!-- Cause Breakdown -->
+        <section class="py-16 bg-light">
+            <div class="container">
+                <h2 class="text-center" style="font-size: 2rem; margin-bottom: 3rem; text-transform: uppercase;">Leading Causes of Firefighter Fatalities</h2>
+
+                <div class="grid grid-2">
+                    <div class="card cause-card cardiac">
+                        <div class="cause-header">
+                            <div class="cause-title">
+                                <i data-lucide="heart" style="width: 2rem; height: 2rem; color: #EF4444;"></i>
+                                <h3>Sudden Cardiac Events</h3>
+                            </div>
+                            <span class="cause-percentage">~45%</span>
+                        </div>
+                        <p style="font-size: clamp(0.875rem, 2vw, 1rem);">Heart attacks and sudden cardiac arrest remain the #1 cause of on-duty firefighter deaths year after year. Most victims had no prior diagnosis. Annual cardiac screening is the most effective prevention.</p>
+                    </div>
+
+                    <div class="card cause-card cancer">
+                        <div class="cause-header">
+                            <div class="cause-title">
+                                <i data-lucide="activity" style="width: 2rem; height: 2rem; color: #8B5CF6;"></i>
+                                <h3>Cancer</h3>
+                            </div>
+                            <span class="cause-percentage">~25%</span>
+                        </div>
+                        <p style="font-size: clamp(0.875rem, 2vw, 1rem);">Firefighters face a 9% higher risk of cancer diagnosis and 14% higher risk of cancer-related death compared to the general population. Occupational exposure to carcinogens during fire suppression is the primary driver.</p>
+                    </div>
+
+                    <div class="card cause-card trauma">
+                        <div class="cause-header">
+                            <div class="cause-title">
+                                <i data-lucide="flame" style="width: 2rem; height: 2rem; color: var(--orange);"></i>
+                                <h3>Trauma & Burns</h3>
+                            </div>
+                            <span class="cause-percentage">~15%</span>
+                        </div>
+                        <p style="font-size: clamp(0.875rem, 2vw, 1rem);">Structural collapses, apparatus accidents, and burn injuries account for a significant portion of line-of-duty deaths, underscoring the need for fitness-for-duty assessments.</p>
+                    </div>
+
+                    <div class="card cause-card other">
+                        <div class="cause-header">
+                            <div class="cause-title">
+                                <i data-lucide="alert-triangle" style="width: 2rem; height: 2rem; color: #6B7280;"></i>
+                                <h3>Other Medical</h3>
+                            </div>
+                            <span class="cause-percentage">~15%</span>
+                        </div>
+                        <p style="font-size: clamp(0.875rem, 2vw, 1rem);">Heat stress, stroke, respiratory failure, and other acute medical emergencies. Many of these conditions can be identified through comprehensive annual physicals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why NFPA Matters -->
+        <section class="py-16 bg-white">
+            <div class="container">
+                <h2 class="text-center" style="font-size: 2rem; margin-bottom: 2.5rem; text-transform: uppercase;">Why NFPA 1582 Physicals Save Lives</h2>
+
+                <div class="split-section">
+                    <div>
+                        <p style="font-size: 1.125rem; color: #6B7280; line-height: 1.8; margin-bottom: 1.5rem;">The National Fire Protection Association's Standard 1582 establishes comprehensive medical requirements for firefighter fitness-for-duty. Annual physicals conducted under this standard specifically screen for the conditions that cause the majority of line-of-duty deaths.</p>
+                        <p style="font-size: 1.125rem; color: #6B7280; line-height: 1.8;">It's not just a check-up; it's a mission-critical safety protocol designed to ensure every member comes home.</p>
+                    </div>
+                    <div style="background-color: var(--bg-light); padding: 2rem; border-radius: 0.75rem; border: 1px solid #E5E7EB;">
+                        <ul class="checklist">
+                            <li>
+                                <i data-lucide="check-circle" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span style="color: var(--navy); font-weight: 500; font-size: 1rem;">Comprehensive cardiac screening catches silent killers before they strike</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span style="color: var(--navy); font-weight: 500; font-size: 1rem;">Pulmonary function testing detects early respiratory damage from smoke exposure</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span style="color: var(--navy); font-weight: 500; font-size: 1rem;">Cancer screening protocols identify occupational carcinogen exposure</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span style="color: var(--navy); font-weight: 500; font-size: 1rem;">Fitness assessments ensure physical readiness for emergency operations</span>
+                            </li>
+                            <li>
+                                <i data-lucide="check-circle" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <span style="color: var(--navy); font-weight: 500; font-size: 1rem;">Mental health screening addresses PTSD and behavioral health</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Brochure -->
+        <section class="py-16 bg-light">
+            <div class="container" style="max-width: 56rem;">
+                <div style="background-color: var(--charcoal); border-radius: 1rem; padding: 3rem 2rem; text-align: center; position: relative; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);">
+                    <div style="position: relative; z-index: 10;">
+                        <i data-lucide="file-text" style="width: 4rem; height: 4rem; color: rgba(255, 255, 255, 0.2); margin: 0 auto 1.5rem; display: block;"></i>
+                        <h2 style="font-size: clamp(1.5rem, 4vw, 2rem); color: white; margin-bottom: 1rem; text-transform: uppercase;">Download the NFPA 1582 Physical Guide</h2>
+                        <p style="font-size: clamp(1rem, 2vw, 1.25rem); color: #D1D5DB; max-width: 42rem; margin: 0 auto 2rem;">Published by the International Association of Fire Chiefs (IAFC), this guide provides a comprehensive overview of the NFPA 1582 standard and what departments should expect from compliant medical evaluations.</p>
+                        <a href="https://www.iafc.org/docs/default-source/1safehealthshs/nfpa1582_physicalguidebrochure.pdf?sfvrsn=146d6b0c_0" target="_blank" rel="noopener noreferrer" class="btn btn-lg" style="background-color: white; color: var(--navy);">
+                            Download NFPA 1582 Guide
+                            <i data-lucide="external-link" style="width: 1.25rem; height: 1.25rem; margin-left: 0.5rem;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats CTA -->
+        <section class="cta-section" style="background: linear-gradient(to right, var(--orange), var(--amber));">
+            <div class="container">
+                <h2>Don't Wait for a Tragedy</h2>
+                <p style="color: rgba(255, 255, 255, 0.9);">Prioritize your crew's health today with comprehensive NFPA 1582 physicals.</p>
+                <a href="#" class="btn btn-lg" style="background-color: white; color: var(--navy);" onclick="showPage('contact'); return false;">Schedule NFPA 1582 Physicals</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contactPage" class="page">
+        <!-- Contact Hero -->
+        <div class="about-hero" style="padding: 4rem 0;">
+            <div class="hero-bg">
+                <img src="https://www.shutterstock.com/image-photo/silhouette-firefighters-after-extinguishing-fire-260nw-2500884231.jpg" alt="Firefighter team silhouette">
+                <div style="position: absolute; inset: 0; background-color: rgba(27, 42, 74, 0.9);"></div>
+            </div>
+            <div class="container text-center" style="position: relative; z-index: 10;">
+                <h1 style="font-size: clamp(2.5rem, 8vw, 3rem); color: white; margin-bottom: 1rem; text-transform: uppercase; text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);">Contact Us</h1>
+                <div style="width: 6rem; height: 4px; background-color: var(--orange); margin: 0 auto 1.5rem; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"></div>
+                <p style="font-size: 1.25rem; color: #E5E7EB; max-width: 42rem; margin: 0 auto; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);">Ready to schedule your department's physicals? Get in touch today.</p>
+            </div>
+        </div>
+
+        <!-- Contact Content -->
+        <section class="py-16">
+            <div class="container">
+                <div class="grid" style="grid-template-columns: 1fr; gap: 3rem;">
+                    <!-- Contact Info -->
+                    <div style="grid-column: span 1;">
+                        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; text-transform: uppercase;">Get In Touch</h2>
+                        <p style="color: #6B7280; margin-bottom: 2rem; line-height: 1.8;">Fill out the form to request a quote or schedule a consultation. Our team typically responds within 24 hours.</p>
+
+                        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <div class="card contact-card">
+                                <i data-lucide="phone" class="contact-icon" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <div>
+                                    <h3>Phone</h3>
+                                    <p>(555) 123-4567</p>
+                                    <p class="contact-detail">Mon-Fri 8am-6pm MST</p>
+                                </div>
+                            </div>
+
+                            <div class="card contact-card">
+                                <i data-lucide="mail" class="contact-icon" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <div>
+                                    <h3>Email</h3>
+                                    <p>info@fit2fight.org</p>
+                                    <p class="contact-detail">Secure & Confidential</p>
+                                </div>
+                            </div>
+
+                            <div class="card contact-card">
+                                <i data-lucide="map-pin" class="contact-icon" style="width: 1.5rem; height: 1.5rem;"></i>
+                                <div>
+                                    <h3>Headquarters</h3>
+                                    <p>123 Wellness Way<br>Denver, CO 80202</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div style="grid-column: span 1;">
+                        <div class="card" style="padding: 2.5rem; border-top: 4px solid var(--orange); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);">
+                            <form onsubmit="return false;">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Full Name *</label>
+                                        <input type="text" class="form-input" placeholder="Chief John Doe" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Department / Organization *</label>
+                                        <input type="text" class="form-input" placeholder="Denver Fire Dept" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Email Address *</label>
+                                        <input type="email" class="form-input" placeholder="john.doe@fire.org" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-input" placeholder="(555) 123-4567" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">How can we help? *</label>
+                                    <textarea class="form-textarea" placeholder="We are looking to schedule annual physicals for 50 members..." required></textarea>
+                                </div>
+
+                                <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding-top: 1rem;">
+                                    <button type="submit" class="btn btn-primary btn-lg" style="box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+                                        Send Message
+                                        <i data-lucide="send" style="width: 1rem; height: 1rem; margin-left: 0.5rem;"></i>
+                                    </button>
+
+                                    <div style="display: flex; align-items: center; font-size: 0.875rem; color: #6B7280; background-color: #F9FAFB; padding: 0.5rem 0.75rem; border-radius: 9999px; border: 1px solid #F3F4F6;">
+                                        <i data-lucide="lock" style="width: 1rem; height: 1rem; color: #059669; margin-right: 0.5rem;"></i>
+                                        <span>Secure & Encrypted Submission</span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand -->
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                        <img src="https://cdn.magicpatterns.com/uploads/7FrAAw7RzKthb1Tfo8R3nz/Fit_to_Fight_Logo.png" alt="Fit2Fight Logo" style="height: 40px;">
+                        <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700;">Fit<span style="color: var(--orange);">2</span>Fight</span>
+                    </div>
+                    <p style="color: #9CA3AF; margin-bottom: 1.5rem; line-height: 1.8;">Delivering NFPA 1582-compliant wellness exams and annual physicals to first responders. Keeping those who serve fit for the fight.</p>
+                    <div style="display: flex; gap: 1rem;">
+                        <i data-lucide="shield" style="width: 1.5rem; height: 1.5rem; color: #6B7280; transition: color 0.3s;"></i>
+                        <i data-lucide="heart" style="width: 1.5rem; height: 1.5rem; color: #6B7280; transition: color 0.3s;"></i>
+                        <i data-lucide="activity" style="width: 1.5rem; height: 1.5rem; color: #6B7280; transition: color 0.3s;"></i>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                        <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+                        <li><a href="#" onclick="showPage('statistics'); return false;">Statistics & Data</a></li>
+                        <li><a href="#" onclick="showPage('contact'); return false;">Schedule Exam</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h3 class="footer-title">Services</h3>
+                    <ul class="footer-links" style="color: #D1D5DB;">
+                        <li>NFPA 1582 Physicals</li>
+                        <li>Mobile Medical Lab</li>
+                        <li>Wellness Screenings</li>
+                        <li>Cardiovascular Health</li>
+                        <li>Cancer Screenings</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="footer-title">Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i data-lucide="phone" style="width: 1.25rem; height: 1.25rem;"></i>
+                            <span style="color: #D1D5DB;">(555) 123-4567</span>
+                        </li>
+                        <li>
+                            <i data-lucide="mail" style="width: 1.25rem; height: 1.25rem;"></i>
+                            <span style="color: #D1D5DB;">info@fit2fight.org</span>
+                        </li>
+                        <li>
+                            <i data-lucide="map-pin" style="width: 1.25rem; height: 1.25rem;"></i>
+                            <span style="color: #D1D5DB;">Serving Departments Nationwide<br>HQ: Denver, CO</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 Fit2Fight.org. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            const pageMap = {
+                'home': 'homePage',
+                'about': 'aboutPage',
+                'statistics': 'statisticsPage',
+                'contact': 'contactPage'
+            };
+            
+            const pageId = pageMap[pageName];
+            if (pageId) {
+                document.getElementById(pageId).classList.add('active');
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+
+            // Re-initialize Lucide icons
+            setTimeout(() => {
+                lucide.createIcons();
+            }, 100);
+        }
+    </script>
+</body>
+</html>
